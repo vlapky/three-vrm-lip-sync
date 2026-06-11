@@ -1,0 +1,226 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(ellipse at 50% 30%, #2b3050 0%, #15172a 70%);
+  color: #e8eaf6;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.viewer {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.vrm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.controls {
+  flex: none;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(16, 18, 34, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls__buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.btn {
+  flex: 1;
+  min-height: 48px; /* мобильный тап-таргет */
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8eaf6;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn--active {
+  background: #5865f2;
+  border-color: #707cf5;
+}
+
+.btn--active:hover:not(:disabled) {
+  background: #6873f3;
+}
+
+.controls__hint {
+  font-size: 13px;
+  color: rgba(232, 234, 246, 0.6);
+  min-height: 1.2em;
+  text-align: center;
+}
+
+.viseme-meter {
+  display: flex;
+  gap: 14px;
+}
+
+.viseme-meter__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.viseme-meter__track {
+  width: 10px;
+  height: 36px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.viseme-meter__bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(to top, #5865f2, #8be9fd);
+  transform: scaleY(0.04);
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+.viseme-meter__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(232, 234, 246, 0.5);
+}
+
+.tuning {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 10;
+}
+
+.tuning__toggle {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: #e8eaf6;
+  background: rgba(16, 18, 34, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tuning__panel {
+  width: min(280px, calc(100vw - 24px));
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 12px;
+  background: rgba(16, 18, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tuning__row {
+  display: grid;
+  grid-template-columns: 92px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.tuning__row input[type='range'] {
+  width: 100%;
+  accent-color: #5865f2;
+  min-height: 24px;
+}
+
+.tuning__label {
+  color: rgba(232, 234, 246, 0.75);
+  text-transform: capitalize;
+}
+
+.tuning__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: rgba(232, 234, 246, 0.6);
+}
+
+.tuning__group {
+  margin-top: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(232, 234, 246, 0.45);
+}
+
+.tuning__reset {
+  margin-top: 6px;
+  min-height: 36px;
+  font-size: 13px;
+  color: #e8eaf6;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  cursor: pointer;
+}
